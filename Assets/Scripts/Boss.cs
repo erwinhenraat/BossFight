@@ -1,7 +1,9 @@
 
 
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
 
 public class Boss : MonoBehaviour
@@ -9,10 +11,17 @@ public class Boss : MonoBehaviour
     [SerializeField] private int life = 10;
     [SerializeField] private List<Transform> waypoints = new List<Transform>();
     [SerializeField] private float speed = 5f;
+    [SerializeField] Transform player;
+    [SerializeField] Vector2 rangeMargin = new Vector2(100,20);
+    [SerializeField] GameObject projectile;
+        
+
     private int currentWaypointIndex = 0;
     private Animator animator;
-
+    private SpriteRenderer spriteRenderer;
+    private int dir = 1;
     private AnimationState state;
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     private enum AnimationState { 
         Idle,
@@ -22,27 +31,65 @@ public class Boss : MonoBehaviour
     }
     void Start() {
         animator = GetComponent<Animator>();
+        spriteRenderer = GetComponent<SpriteRenderer>();
         state = AnimationState.Idle;
+        Flip();
+    }
+    void Flip()
+    {        
+        spriteRenderer.flipX = dir < 0 ? false : true;
     }
     // Update is called once per frame
     void Update()
     {
-        Patrol();
+        if (player == null) return;
+        CheckPlayer();
+        
+
+
+
+
     }
+    private void CheckPlayer() {
+
+
+        if (player.position.y > transform.position.y - rangeMargin.y && player.position.y < transform.position.y + rangeMargin.y)
+        {
+            ChangeState(AnimationState.Patrol);
+            Patrol();
+
+
+            float xDist = player.position.x - transform.position.x;            
+
+            if (xDist * dir > 0 && xDist * dir < rangeMargin.x && state != AnimationState.Attack)
+            {
+                ChangeState(AnimationState.Attack);
+                Shoot();
+            }
+
+        }
+        else {
+            ChangeState(AnimationState.Idle);
+        }
+
+    }
+    void Shoot()
+    {
+        GameObject p = Instantiate(projectile);
+
+        p.transform.position = transform.position + transform.up * 0.5f;
+        p.GetComponent<Projectile>().Dir = dir;
+    }
+   
     private void Patrol() {
-        if (waypoints[currentWaypointIndex].position.x < transform.position.x)
-        {
-            transform.Translate(-transform.right * Time.deltaTime * speed);
-        }
-        else if (waypoints[currentWaypointIndex].position.x > transform.position.x)
-        {
-            transform.Translate(transform.right * Time.deltaTime * speed);
-        }
+        dir = transform.position.x < waypoints[currentWaypointIndex].position.x ? 1 : -1;        
+        transform.Translate(transform.right * dir * Time.deltaTime * speed);
 
         float distance = Mathf.Abs(waypoints[currentWaypointIndex].transform.position.x - transform.position.x);
 
         if (distance < (speed * Time.deltaTime / 2))
         {
+
             if (currentWaypointIndex < waypoints.Count-1)
             {
                 currentWaypointIndex++;
@@ -51,6 +98,7 @@ public class Boss : MonoBehaviour
             {
                 currentWaypointIndex = 0;
             }
+            Flip();
         }
     }    
     void ChangeState(AnimationState newState)
@@ -64,23 +112,17 @@ public class Boss : MonoBehaviour
         //Debug.Log($"State : {newState}");
     }
     private void OnTriggerEnter2D(Collider2D collision)
-    {        
-        if (collision.CompareTag("Projectile"))
-        {
-            Destroy(collision.gameObject);
-            life--;
-            if (life <= 0)
-            {
-                Destroy(gameObject);
-            }             
-        }
-        
+    {
+        if (!collision.CompareTag("Projectile"))return;
+        if (collision.gameObject.GetComponent<Projectile>().GetOrigin != Projectile.Origin.player)return;                     
+        Destroy(collision.gameObject);
+        life--;
+        if (life > 0) return;                
+        Destroy(gameObject);        
     }
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.collider.CompareTag("Player"))
-        {
-            Destroy(collision.gameObject);
-        }
+        if (!collision.collider.CompareTag("Player")) return;
+        Destroy(collision.gameObject);        
     }
 }

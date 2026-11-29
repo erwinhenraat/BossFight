@@ -15,11 +15,11 @@ public class Projectile : MonoBehaviour
         boss
     }
     [SerializeField] private Origin origin;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    /*
-    public void SetOrigin(Origin o) {
-        origin = o;
-    }*/
+    public Origin GetOrigin
+    {
+        get { return origin; }
+    }
+    
     void Start() {
         GetComponent<SpriteRenderer>().flipX = dir > 0 ? false : true;
         worldSize = GetWorldSize();       

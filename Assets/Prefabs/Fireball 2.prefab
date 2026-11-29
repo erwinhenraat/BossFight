@@ -16,6 +16,26 @@ PrefabInstance:
       propertyPath: m_TagString
       value: Projectile
       objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 860862210db78a44d8616824c8fe7046, type: 3}
+      propertyPath: m_Color.b
+      value: 0.17527229
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 860862210db78a44d8616824c8fe7046, type: 3}
+      propertyPath: m_Color.g
+      value: 0.90188676
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: 860862210db78a44d8616824c8fe7046, type: 3}
+      propertyPath: m_Color.r
+      value: 0.21758421
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 860862210db78a44d8616824c8fe7046, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7878350319992209165, guid: 860862210db78a44d8616824c8fe7046, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.5
+      objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: 860862210db78a44d8616824c8fe7046, type: 3}
       propertyPath: m_LocalPosition.x
       value: -3.84376
