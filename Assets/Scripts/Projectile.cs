@@ -41,21 +41,6 @@ public class Projectile : MonoBehaviour
         
 
         if (transform.position.x > worldSize.x || transform.position.x < -worldSize.x) Destroy(this.gameObject);
-    }
-    /*
-    private void OnTriggerEnter2D(Collider2D collision)
-    {
-        Debug.Log("triggered");
-        if (collision.CompareTag("Boss") && origin == Projectile.Origin.player)
-        {
-            Debug.Log($"Boss is dead");
-            Destroy(collision.gameObject);
-        }
-        else if (collision.CompareTag("Player") && origin == Projectile.Origin.boss)
-        {
-            Destroy(collision.gameObject);
-            Debug.Log($"Player is dead");
-        }
-    }*/
+    }    
    
 }

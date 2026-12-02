@@ -1,11 +1,6 @@
-
-
+using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.Rendering;
-
 public class Boss : MonoBehaviour
 {
     [SerializeField] private int life = 10;
@@ -19,7 +14,7 @@ public class Boss : MonoBehaviour
     private int currentWaypointIndex = 0;
     private Animator animator;
     private SpriteRenderer spriteRenderer;
-    private int dir = 1;
+    private int dir = 1;    
     private AnimationState state;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -44,11 +39,6 @@ public class Boss : MonoBehaviour
     {
         if (player == null) return;
         CheckPlayer();
-        
-
-
-
-
     }
     private void CheckPlayer() {
 
@@ -57,16 +47,15 @@ public class Boss : MonoBehaviour
         {
             ChangeState(AnimationState.Patrol);
             Patrol();
-
-
             float xDist = player.position.x - transform.position.x;            
-
             if (xDist * dir > 0 && xDist * dir < rangeMargin.x && state != AnimationState.Attack)
             {
                 ChangeState(AnimationState.Attack);
-                Shoot();
+                if (animator.GetAnimatorTransitionInfo(0).normalizedTime > 0.95f) {
+                    Shoot();
+                }
+                
             }
-
         }
         else {
             ChangeState(AnimationState.Idle);
@@ -76,9 +65,9 @@ public class Boss : MonoBehaviour
     void Shoot()
     {
         GameObject p = Instantiate(projectile);
-
         p.transform.position = transform.position + transform.up * 0.5f;
-        p.GetComponent<Projectile>().Dir = dir;
+        p.GetComponent<Projectile>().Dir = dir;      
+
     }
    
     private void Patrol() {
@@ -117,6 +106,12 @@ public class Boss : MonoBehaviour
         if (collision.gameObject.GetComponent<Projectile>().GetOrigin != Projectile.Origin.player)return;                     
         Destroy(collision.gameObject);
         life--;
+       
+        
+        spriteRenderer.color = Color.red;
+
+        StartCoroutine(StopHitTint());
+
         if (life > 0) return;                
         Destroy(gameObject);        
     }
@@ -124,5 +119,9 @@ public class Boss : MonoBehaviour
     {
         if (!collision.collider.CompareTag("Player")) return;
         Destroy(collision.gameObject);        
+    }
+    IEnumerator StopHitTint(){
+        yield return new WaitForSeconds(.1f);
+        spriteRenderer.color = Color.white;
     }
 }

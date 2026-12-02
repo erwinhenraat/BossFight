@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -7,7 +8,9 @@ public class Player : MonoBehaviour
         Walk,
         Jump,
         Shoot,
-        Hit
+        Hit,
+
+        Fall
     }
     private float currentSpeed = 0f;
     private Animator animator;
@@ -16,9 +19,11 @@ public class Player : MonoBehaviour
     private SpriteRenderer sr;
     private Vector2 playerInput;
 
+    [SerializeField] int lives = 5;
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] private float jumpForce = 250f;
     [SerializeField] private GameObject projectile;    
+
     void Start()
     {
         animator = GetComponent<Animator>();      
@@ -103,6 +108,7 @@ public class Player : MonoBehaviour
         animator.ResetTrigger("Walk");
         animator.ResetTrigger("Jump");
         animator.ResetTrigger("Shoot");
+        animator.ResetTrigger("Fall");
         animator.SetTrigger(newState.ToString());
         //Debug.Log($"State : {newState}");
     }
@@ -110,6 +116,41 @@ public class Player : MonoBehaviour
     {
         if (collision.collider.CompareTag("Ground")) {
             ChangeState(AnimationState.Idle); 
-        }      
-    }    
+        }
+        
+    }
+
+    /*
+    private void OnCollisionExit(Collision collision)
+    {
+        Debug.Log("!!");
+        if (collision.collider.CompareTag("Ground"))
+        {
+            Debug.Log("fall");
+            ChangeState(AnimationState.Fall);
+        }
+    }*/
+    private void OnTriggerEnter2D(Collider2D collision)
+    {        
+        if (collision.CompareTag("Projectile"))
+        {
+     
+            if (collision.gameObject.GetComponent<Projectile>().GetOrigin == Projectile.Origin.boss)
+            {
+     
+                GetHit();
+            }
+        }
+    }
+    private void GetHit() { 
+        sr.color = Color.red;
+        StartCoroutine(ResetHit());
+        lives--;
+        if(lives <= 0)Destroy(gameObject,0.2f);
+    }
+    IEnumerator ResetHit() { 
+        yield return new WaitForSeconds(.1f);
+        sr.color = Color.white;
+    }
+
 }
