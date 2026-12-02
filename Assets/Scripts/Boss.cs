@@ -1,5 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
+using UnityEditor.SceneManagement;
 using UnityEngine;
 public class Boss : MonoBehaviour
 {
@@ -37,8 +39,10 @@ public class Boss : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+
         if (player == null) return;
-        CheckPlayer();
+        if (life > 0)CheckPlayer();        
+        if (life <= 0) Die();
     }
     private void CheckPlayer() {
 
@@ -105,23 +109,41 @@ public class Boss : MonoBehaviour
         if (!collision.CompareTag("Projectile"))return;
         if (collision.gameObject.GetComponent<Projectile>().GetOrigin != Projectile.Origin.player)return;                     
         Destroy(collision.gameObject);
-        life--;
-       
-        
+        life--;        
         spriteRenderer.color = Color.red;
-
-        StartCoroutine(StopHitTint());
-
-        if (life > 0) return;                
-        Destroy(gameObject);        
+        if (isActiveAndEnabled) StartCoroutine(StopHitTint());
+        
+             
     }
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if (!collision.collider.CompareTag("Player")) return;
-        Destroy(collision.gameObject);        
-    }
+    
     IEnumerator StopHitTint(){
         yield return new WaitForSeconds(.1f);
         spriteRenderer.color = Color.white;
+    }
+    private void Die() {
+
+        
+
+        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+        AnimatorClipInfo[] clipInfo = animator.GetCurrentAnimatorClipInfo(0);
+
+        if (state != AnimationState.Die) { 
+            ChangeState(AnimationState.Die); 
+        }
+        else if (clipInfo.Length == 1) {
+
+            if (clipInfo[0].clip.name == "Boss_die_Clip" && stateInfo.normalizedTime>0.9f)
+            {
+                animator.speed = 0f;
+                Destroy(GetComponent<Rigidbody2D>());
+                CircleCollider2D[] colliders = GetComponents<CircleCollider2D>();
+                foreach (CircleCollider2D c in colliders)
+                {
+                    c.enabled = false;
+                }
+            }                            
+            
+        }
+        
     }
 }

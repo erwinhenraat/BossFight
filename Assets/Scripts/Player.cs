@@ -1,4 +1,5 @@
 using System.Collections;
+using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
 public class Player : MonoBehaviour
@@ -9,7 +10,7 @@ public class Player : MonoBehaviour
         Jump,
         Shoot,
         Hit,
-
+        Die,
         Fall
     }
     private float currentSpeed = 0f;
@@ -78,6 +79,8 @@ public class Player : MonoBehaviour
                 ChangeState(AnimationState.Idle);
             }
         }
+
+        if (lives <= 0) Die();
         
     }
     bool Jump()
@@ -109,6 +112,7 @@ public class Player : MonoBehaviour
         animator.ResetTrigger("Jump");
         animator.ResetTrigger("Shoot");
         animator.ResetTrigger("Fall");
+        animator.ResetTrigger("Die");
         animator.SetTrigger(newState.ToString());
         //Debug.Log($"State : {newState}");
     }
@@ -117,19 +121,24 @@ public class Player : MonoBehaviour
         if (collision.collider.CompareTag("Ground")) {
             ChangeState(AnimationState.Idle); 
         }
+        if (collision.collider.CompareTag("Boss")) {
+            lives--;
+        }
         
     }
-
-    /*
-    private void OnCollisionExit(Collision collision)
+    private void OnCollisionExit2D(Collision2D collision)
     {
-        Debug.Log("!!");
-        if (collision.collider.CompareTag("Ground"))
-        {
-            Debug.Log("fall");
+
+        if (collision.collider.CompareTag("Ground")) if (isActiveAndEnabled) StartCoroutine(DelayFall(.05f));
+        
+    }
+    private IEnumerator DelayFall(float t) { 
+        yield return new WaitForSeconds(t);
+        if (state != AnimationState.Jump) {
             ChangeState(AnimationState.Fall);
         }
-    }*/
+    }
+
     private void OnTriggerEnter2D(Collider2D collision)
     {        
         if (collision.CompareTag("Projectile"))
@@ -144,13 +153,36 @@ public class Player : MonoBehaviour
     }
     private void GetHit() { 
         sr.color = Color.red;
-        StartCoroutine(ResetHit());
+        if(isActiveAndEnabled)StartCoroutine(ResetHit());
         lives--;
-        if(lives <= 0)Destroy(gameObject,0.2f);
+        
+
+
     }
     IEnumerator ResetHit() { 
         yield return new WaitForSeconds(.1f);
         sr.color = Color.white;
     }
+       
+    private void Die()
+    {
 
+        AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
+        AnimatorClipInfo[] clipInfo = animator.GetCurrentAnimatorClipInfo(0);
+
+        if (state != AnimationState.Die)
+        {
+            ChangeState(AnimationState.Die);
+        }
+        else if (clipInfo.Length == 1)
+        {
+
+            if (clipInfo[0].clip.name == "ani_die_player_Clip" && stateInfo.normalizedTime > 0.9f)
+            {
+                animator.speed = 0f;
+            }
+
+        }
+
+    }
 }

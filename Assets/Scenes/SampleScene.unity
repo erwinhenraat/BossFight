@@ -136,6 +136,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b2761a7a0253e44e9e34e0a52950d02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+  lives: 5
   moveSpeed: 5
   jumpForce: 300
   projectile: {fileID: 9130009107697464271, guid: df1e8a97b6489cf4ebec6726fbf5af7f, type: 3}
@@ -1245,6 +1246,10 @@ PrefabInstance:
       propertyPath: m_Controller
       value: 
       objectReference: {fileID: 9100000, guid: e9151611d1be49a4fa1ceecf62087645, type: 2}
+    - target: {fileID: 3626916397498700004, guid: ebc88700c6afa0e4d9950cc8ba08c579, type: 3}
+      propertyPath: m_SortingOrder
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: ebc88700c6afa0e4d9950cc8ba08c579, type: 3}
       propertyPath: m_LocalPosition.x
       value: -8.88554
@@ -1319,7 +1324,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ecc736aa584dd548a32ae9ce5f74a5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
-  life: 10
+  life: 1
   waypoints:
   - {fileID: 964995176}
   - {fileID: 140850371}
