@@ -276,6 +276,12 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 2
     m_Data: {fileID: 11400000, guid: 7d4c735854dea3f40903de2defbff486, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: 54edfc8f1a423f743b2239ba740fd545, type: 2}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 11400000, guid: af5484f47bb4c024599687daaa0401e8, type: 2}
   m_TileSpriteArray:
   - serializedVersion: 2
     m_RefCount: 3
@@ -283,6 +289,12 @@ Tilemap:
   - serializedVersion: 2
     m_RefCount: 2
     m_Data: {fileID: 6338856445069070684, guid: fe327b241edd99c49a6793f96f6166c4, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: 3819767841704402762, guid: 33de70136c1aea548a88591030732a7d, type: 3}
+  - serializedVersion: 2
+    m_RefCount: 0
+    m_Data: {fileID: -6561638262626599477, guid: c6a73704295bf58479d03898dbaf6df8, type: 3}
   m_TileMatrixArray:
   - serializedVersion: 2
     m_RefCount: 4
@@ -405,10 +417,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b2761a7a0253e44e9e34e0a52950d02, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player
+  projectile: {fileID: 9130009107697464271, guid: df1e8a97b6489cf4ebec6726fbf5af7f, type: 3}
   lives: 5
   moveSpeed: 5
   jumpForce: 300
-  projectile: {fileID: 9130009107697464271, guid: df1e8a97b6489cf4ebec6726fbf5af7f, type: 3}
 --- !u!58 &126233130
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -443,8 +455,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.02000001, y: 0.58}
-  m_Radius: 0.43
+  m_Offset: {x: 0, y: 0.39}
+  m_Radius: 0.24
 --- !u!50 &126233131
 Rigidbody2D:
   serializedVersion: 5
@@ -502,7 +514,7 @@ Transform:
   m_GameObject: {fileID: 140850370}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -5.33, y: 3.45, z: 0}
+  m_LocalPosition: {x: -6.95, y: 1.49, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -845,7 +857,7 @@ Transform:
   m_GameObject: {fileID: 964995175}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -10.8, y: 3.27, z: 0}
+  m_LocalPosition: {x: -9.61, y: 1.39, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -868,16 +880,20 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 9100000, guid: e9151611d1be49a4fa1ceecf62087645, type: 2}
     - target: {fileID: 3626916397498700004, guid: ebc88700c6afa0e4d9950cc8ba08c579, type: 3}
+      propertyPath: m_FlipX
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3626916397498700004, guid: ebc88700c6afa0e4d9950cc8ba08c579, type: 3}
       propertyPath: m_SortingOrder
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: ebc88700c6afa0e4d9950cc8ba08c579, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -8.88554
+      value: -2.6
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: ebc88700c6afa0e4d9950cc8ba08c579, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 4.65815
+      value: 1.22
       objectReference: {fileID: 0}
     - target: {fileID: 7878350319992209165, guid: ebc88700c6afa0e4d9950cc8ba08c579, type: 3}
       propertyPath: m_LocalPosition.z
@@ -945,7 +961,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4ecc736aa584dd548a32ae9ce5f74a5e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Boss
-  life: 1
+  projectile: {fileID: 9130009107697464271, guid: cfce5e2a78954184a8baa1f333b37b3a, type: 3}
+  life: 25
   waypoints:
   - {fileID: 964995176}
   - {fileID: 140850371}
@@ -956,7 +973,6 @@ MonoBehaviour:
   speed: 3
   player: {fileID: 126233134}
   rangeMargin: {x: 5, y: 2}
-  projectile: {fileID: 9130009107697464271, guid: cfce5e2a78954184a8baa1f333b37b3a, type: 3}
 --- !u!50 &1300417062
 Rigidbody2D:
   serializedVersion: 5
@@ -4758,17 +4774,55 @@ Tilemap:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1753961536}
   m_Enabled: 1
-  m_Tiles: {}
+  m_Tiles:
+  - first: {x: -1, y: 6, z: 0}
+    second:
+      serializedVersion: 2
+      m_TileIndex: 0
+      m_TileSpriteIndex: 0
+      m_TileMatrixIndex: 0
+      m_TileColorIndex: 0
+      m_TileObjectToInstantiateIndex: 65535
+      dummyAlignment: 0
+      m_AllTileFlags: 1073741825
   m_AnimatedTiles: {}
-  m_TileAssetArray: []
-  m_TileSpriteArray: []
-  m_TileMatrixArray: []
-  m_TileColorArray: []
+  m_TileAssetArray:
+  - serializedVersion: 2
+    m_RefCount: 1
+    m_Data: {fileID: 11400000, guid: 54edfc8f1a423f743b2239ba740fd545, type: 2}
+  m_TileSpriteArray:
+  - serializedVersion: 2
+    m_RefCount: 1
+    m_Data: {fileID: 3819767841704402762, guid: 33de70136c1aea548a88591030732a7d, type: 3}
+  m_TileMatrixArray:
+  - serializedVersion: 2
+    m_RefCount: 1
+    m_Data:
+      e00: 1
+      e01: 0
+      e02: 0
+      e03: 0
+      e10: 0
+      e11: 1
+      e12: 0
+      e13: 0
+      e20: 0
+      e21: 0
+      e22: 1
+      e23: 0
+      e30: 0
+      e31: 0
+      e32: 0
+      e33: 1
+  m_TileColorArray:
+  - serializedVersion: 2
+    m_RefCount: 1
+    m_Data: {r: 1, g: 1, b: 1, a: 1}
   m_TileObjectToInstantiateArray: []
   m_AnimationFrameRate: 1
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_Origin: {x: 0, y: 0, z: 0}
-  m_Size: {x: 0, y: 0, z: 1}
+  m_Origin: {x: -1, y: 0, z: 0}
+  m_Size: {x: 1, y: 7, z: 1}
   m_TileAnchor: {x: 0.5, y: 0.5, z: 0}
   m_TileOrientation: 0
   m_TileOrientationMatrix:
@@ -4842,7 +4896,7 @@ Transform:
   m_GameObject: {fileID: 1846538807}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.16, y: 3.27, z: 0}
+  m_LocalPosition: {x: -2.63, y: 1.42, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

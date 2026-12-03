@@ -1,32 +1,18 @@
 using System.Collections;
-using Unity.Scripting.LifecycleManagement;
 using UnityEngine;
 
-public class Player : MonoBehaviour
-{
-    private enum AnimationState { 
-        Idle,
-        Walk,
-        Jump,
-        Shoot,
-        Hit,
-        Die,
-        Fall
-    }
-    private float currentSpeed = 0f;
-    private Animator animator;
-    private Rigidbody2D rigidbody;
-    private AnimationState state;
-    private SpriteRenderer sr;
+public class Player : Unit
+{    
+    private float currentSpeed = 0f;   
+    private Rigidbody2D rigidbody;    
     private Vector2 playerInput;
-
     [SerializeField] int lives = 5;
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] private float jumpForce = 250f;
-    [SerializeField] private GameObject projectile;    
-
+    
     void Start()
     {
+        
         animator = GetComponent<Animator>();      
         rigidbody = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
@@ -40,6 +26,8 @@ public class Player : MonoBehaviour
         currentSpeed = moveSpeed * Time.deltaTime * playerInput.x;
 
         if (playerInput.x != 0) {
+            dir = playerInput.x > 0 ? 1 : -1;
+            
             Flip();            
         }
         if (Input.GetKeyDown(KeyCode.Space) && state!= AnimationState.Shoot) {
@@ -92,30 +80,7 @@ public class Player : MonoBehaviour
     {
         transform.Translate(transform.right * currentSpeed);
     }
-    void Shoot() {
-        GameObject p = Instantiate(projectile);
 
-        p.transform.position = transform.position + transform.up * 0.5f;
-        p.GetComponent<Projectile>().Dir = sr.flipX ? -1 : 1;       
-    }
-    void Flip()
-    {
-        //Vector2 scale = new Vector2((playerInput.x >= 0) ? 1 : -1, 1);
-        //transform.localScale = scale;
-        sr.flipX = playerInput.x < 0 ? true:false;
-    }
-    void ChangeState(AnimationState newState)
-    {
-        state = newState;
-        animator.ResetTrigger("Idle");
-        animator.ResetTrigger("Walk");
-        animator.ResetTrigger("Jump");
-        animator.ResetTrigger("Shoot");
-        animator.ResetTrigger("Fall");
-        animator.ResetTrigger("Die");
-        animator.SetTrigger(newState.ToString());
-        //Debug.Log($"State : {newState}");
-    }
     private void OnCollisionEnter2D(Collision2D collision)
     {
         if (collision.collider.CompareTag("Ground")) {
