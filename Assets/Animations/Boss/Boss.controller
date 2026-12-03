@@ -337,7 +337,7 @@ AnimatorState:
   m_PrefabAsset: {fileID: 0}
   m_Name: Attack
   m_Speed: 1
-  m_CycleOffset: 0
+  m_CycleOffset: 0.1
   m_Transitions:
   - {fileID: -3366422172855507170}
   - {fileID: -590733753724550855}
