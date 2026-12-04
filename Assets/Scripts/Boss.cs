@@ -8,8 +8,9 @@ public class Boss : Unit
     [SerializeField] private float speed = 5f;
     [SerializeField] Transform player;
     [SerializeField] Vector2 rangeMargin = new Vector2(100,20);
-    //[SerializeField] GameObject projectile;
-        
+    [SerializeField] private string deathClip = "Boss_die_Clip";
+    
+
     private int currentWaypointIndex = 0;    
     
     void Start() {
@@ -24,23 +25,36 @@ public class Boss : Unit
     void Update()
     {
 
-        if (player == null) return;
-        if (life > 0)CheckPlayer();        
-        if (life <= 0) Die();
+        if (player == null) return;        
+        if (life <= 0)
+        {
+            Die();
+            return;
+        }
+        else {
+            CheckPlayer();
+        }
+        
     }
     private void CheckPlayer() {
 
 
         if (player.position.y > transform.position.y - rangeMargin.y && player.position.y < transform.position.y + rangeMargin.y)
         {
-            ChangeState(AnimationState.Walk);
+            if (state != AnimationState.Walk)
+            {
+                ChangeState(AnimationState.Walk);
+             
+            }
             Patrol();
             float xDist = player.position.x - transform.position.x;            
-            if (xDist * dir > 0 && xDist * dir < rangeMargin.x && state != AnimationState.Shoot)
+            if (xDist * dir > 0 && xDist * dir < rangeMargin.x )
             {
-                ChangeState(AnimationState.Shoot);
-                if (animator.GetAnimatorTransitionInfo(0).normalizedTime > 0.95f) {
+                
+                if (shotTimer > coolDownTime) {
+                    ChangeState(AnimationState.Shoot);
                     Shoot();
+                    shotTimer = 0;
                 }
                 
             }
@@ -48,6 +62,7 @@ public class Boss : Unit
         else {
             ChangeState(AnimationState.Idle);
         }
+        shotTimer += Time.deltaTime;
 
     }
     
@@ -79,6 +94,7 @@ public class Boss : Unit
     
     private void OnTriggerEnter2D(Collider2D collision)
     {
+        if (state == AnimationState.Die) return;
         if (!collision.CompareTag("Projectile"))return;
         if (collision.gameObject.GetComponent<Projectile>().GetOrigin != Projectile.Origin.player)return;                     
         Destroy(collision.gameObject);
@@ -95,12 +111,14 @@ public class Boss : Unit
 
         AnimatorStateInfo stateInfo = animator.GetCurrentAnimatorStateInfo(0);
         AnimatorClipInfo[] clipInfo = animator.GetCurrentAnimatorClipInfo(0);
+        
+
         if (state != AnimationState.Die) { 
             ChangeState(AnimationState.Die); 
         }
         else if (clipInfo.Length == 1) {
 
-            if (clipInfo[0].clip.name == "Boss_die_Clip" && stateInfo.normalizedTime>0.9f)
+            if (clipInfo[0].clip.name == deathClip && stateInfo.normalizedTime>0.9f)
             {
                 animator.speed = 0f;
                 Destroy(GetComponent<Rigidbody2D>());

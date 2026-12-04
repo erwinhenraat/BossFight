@@ -9,6 +9,7 @@ public class Player : Unit
     [SerializeField] int lives = 5;
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] private float jumpForce = 250f;
+    [SerializeField] private string deathClip = "Ani_die_player_Clip";
     
     void Start()
     {
@@ -20,6 +21,13 @@ public class Player : Unit
     }       
     void Update()
     {
+        if (lives <= 0)
+        {
+            Die();
+            return;
+
+        } 
+
         playerInput = Vector2.zero;
         playerInput.x = Input.GetAxis("Horizontal");
         playerInput.y = Input.GetAxis("Vertical");
@@ -30,7 +38,8 @@ public class Player : Unit
             
             Flip();            
         }
-        if (Input.GetKeyDown(KeyCode.Space) && state!= AnimationState.Shoot) {
+        if (Input.GetKeyDown(KeyCode.Space) && shotTimer > coolDownTime ) {
+            shotTimer = 0;
             ChangeState(AnimationState.Shoot);
             Shoot();
         }
@@ -53,22 +62,16 @@ public class Player : Unit
             }
             Move();
         }
-        else if (state == AnimationState.Jump)
+        else if (state == AnimationState.Jump || state == AnimationState.Fall)
         {
             if (playerInput.x != 0)
             {
                 Move();
             }
         }
-        else if (state == AnimationState.Shoot) {
-           
-            if (animator.GetAnimatorTransitionInfo(0).normalizedTime > 0.9f)
-            {
-                ChangeState(AnimationState.Idle);
-            }
-        }
+     
 
-        if (lives <= 0) Die();
+        shotTimer += Time.deltaTime;
         
     }
     bool Jump()
@@ -83,6 +86,7 @@ public class Player : Unit
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
+        if (state == AnimationState.Die) return;
         if (collision.collider.CompareTag("Ground")) {
             ChangeState(AnimationState.Idle); 
         }
@@ -93,7 +97,7 @@ public class Player : Unit
     }
     private void OnCollisionExit2D(Collision2D collision)
     {
-
+        if (state == AnimationState.Die) return;
         if (collision.collider.CompareTag("Ground")) if (isActiveAndEnabled) StartCoroutine(DelayFall(.05f));
         
     }
@@ -105,7 +109,8 @@ public class Player : Unit
     }
 
     private void OnTriggerEnter2D(Collider2D collision)
-    {        
+    {
+        if (state == AnimationState.Die) return;
         if (collision.CompareTag("Projectile"))
         {
      
@@ -142,7 +147,7 @@ public class Player : Unit
         else if (clipInfo.Length == 1)
         {
 
-            if (clipInfo[0].clip.name == "ani_die_player_Clip" && stateInfo.normalizedTime > 0.9f)
+            if (clipInfo[0].clip.name == deathClip && stateInfo.normalizedTime > 0.85f)
             {
                 animator.speed = 0f;
             }

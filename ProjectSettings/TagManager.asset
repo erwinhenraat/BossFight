@@ -7,7 +7,7 @@ TagManager:
   - Ground
   - Projectile
   - Boss
-  - Spikes
+  - Props
   layers:
   - Default
   - TransparentFX
