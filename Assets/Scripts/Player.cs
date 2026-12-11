@@ -6,6 +6,7 @@ public class Player : Unit
     private float currentSpeed = 0f;   
     private Rigidbody2D rigidbody;    
     private Vector2 playerInput;
+    private Boss b;
     [SerializeField] int lives = 5;
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] private float jumpForce = 250f;
@@ -13,7 +14,7 @@ public class Player : Unit
     
     void Start()
     {
-        
+        b = FindAnyObjectByType<Boss>();
         animator = GetComponent<Animator>();      
         rigidbody = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
@@ -90,7 +91,7 @@ public class Player : Unit
         if (collision.collider.CompareTag("Ground")) {
             ChangeState(AnimationState.Idle); 
         }
-        if (collision.collider.CompareTag("Boss")) {
+        if (collision.collider.CompareTag("Boss")&& b.State != AnimationState.Die) {
             lives--;
         }
         
