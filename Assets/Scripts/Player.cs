@@ -7,10 +7,14 @@ public class Player : Unit
     private Rigidbody2D rigidbody;    
     private Vector2 playerInput;
     private Boss b;
+
+    private AudioSource audioSource;
     [SerializeField] int lives = 5;
     [SerializeField] float moveSpeed = 5f;
     [SerializeField] private float jumpForce = 250f;
     [SerializeField] private string deathClip = "Ani_die_player_Clip";
+
+    [SerializeField] private AudioClip shootClip;
     
     void Start()
     {
@@ -18,6 +22,7 @@ public class Player : Unit
         animator = GetComponent<Animator>();      
         rigidbody = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
+        audioSource = GetComponent<AudioSource>();
         ChangeState(AnimationState.Jump);        
     }       
     void Update()
