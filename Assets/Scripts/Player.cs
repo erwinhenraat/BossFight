@@ -122,7 +122,7 @@ public class Player : Unit
      
             if (collision.gameObject.GetComponent<Projectile>().GetOrigin == Projectile.Origin.boss)
             {
-     
+                Destroy(collision.gameObject);
                 GetHit();
             }
         }
